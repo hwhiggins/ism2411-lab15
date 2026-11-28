@@ -48,3 +48,98 @@ plt.tight_layout()
 plt.savefig("charts/q1_revenue_by_region.png")
 plt.show()
 plt.close()
+
+print("--- Exercise 2 ---")
+
+df["month"] = df["order_date"].dt.month
+monthly_revenue = (
+    df.groupby("month")["revenue"]
+    .sum()
+    .reindex(range(1, 13), fill_value=0)
+)
+average_revenue = monthly_revenue.mean()
+peak_month = monthly_revenue.idxmax()
+peak_revenue = monthly_revenue.max()
+
+percentage_above_average = (
+    (peak_revenue - average_revenue) / average_revenue
+) * 100 if average_revenue != 0 else 0
+
+print("\nQ2: Monthly Revenue")
+print(monthly_revenue)
+
+print(
+    f"Peak month: Month {peak_month} generated "
+    f"${peak_revenue:,.2f}, which is "
+    f"{percentage_above_average:.2f}% above the average."
+)
+
+plt.figure(figsize=(10, 6))
+
+plt.plot(
+    monthly_revenue.index,
+    monthly_revenue.values,
+    marker="o",
+    color="darkgreen",
+    linewidth=2
+)
+
+plt.xticks(range(1, 13))
+
+plt.title("Monthly Revenue Trend")
+plt.xlabel("Month")
+plt.ylabel("Total Revenue ($)")
+plt.tight_layout()
+plt.savefig("charts/q2_monthly_trend.png")
+plt.show()
+plt.close()
+
+print("--- Exercise 3 ---")
+
+mean_order = df["revenue"].mean()
+median_order = df["revenue"].median()
+
+print("\nQ3: Order Size Distribution")
+print(f"Mean order size: ${mean_order:,.2f}")
+print(f"Median order size: ${median_order:,.2f}")
+
+skewness = df["revenue"].skew()
+
+if skewness > 0.5:
+    distribution = "right-skewed"
+    interpretation = (
+        "The mean can be pulled upward by large orders, "
+        "so the median may better represent a typical order."
+    )
+elif skewness < -0.5:
+    distribution = "left-skewed"
+    interpretation = (
+        "The mean can be pulled downward by smaller orders, "
+        "so the median may better represent a typical order."
+    )
+else:
+    distribution = "approximately symmetric"
+    interpretation = (
+        "The mean and median should be relatively similar, "
+        "so either can help describe a typical order."
+    )
+
+print(f"The distribution is {distribution}. {interpretation}")
+
+plt.figure(figsize=(10, 6))
+
+plt.hist(
+    df["revenue"],
+    bins=20,
+    color="cornflowerblue",
+    edgecolor="black"
+)
+
+plt.title("Distribution of Order Sizes")
+plt.xlabel("Order Revenue ($)")
+plt.ylabel("Number of Orders")
+plt.tight_layout()
+
+plt.savefig("charts/q3_order_distribution.png")
+plt.show()
+plt.close()
