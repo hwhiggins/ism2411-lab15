@@ -272,4 +272,8 @@ print(
 print("--- Exercise 7 ---")
 
 # Each chart has a section comment and a business question
+<<<<<<< HEAD
 # above it to explain what the chart is showing.
+=======
+# above it to explain what the chart is showing.
+>>>>>>> 7d48e260aec610636a40aa101f19f99d52a510ac
