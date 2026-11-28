@@ -143,3 +143,58 @@ plt.tight_layout()
 plt.savefig("charts/q3_order_distribution.png")
 plt.show()
 plt.close()
+
+print("--- Exercise 4 ---")
+
+regional_monthly = (
+    df.groupby(["month", "region"])["revenue"]
+    .sum()
+    .unstack(fill_value=0)
+    .reindex(range(1, 13), fill_value=0)
+)
+
+print("\nQ4: Monthly Revenue by Region")
+print(regional_monthly)
+
+plt.figure(figsize=(12, 7))
+
+for region in regional_monthly.columns:
+    plt.plot(
+        regional_monthly.index,
+        regional_monthly[region],
+        marker="o",
+        label=region
+    )
+
+plt.xticks(range(1, 13))
+
+plt.title("Monthly Revenue Trends by Region")
+plt.xlabel("Month")
+plt.ylabel("Total Revenue ($)")
+plt.legend(title="Region")
+plt.tight_layout()
+plt.savefig("charts/q4_custom.png")
+plt.show()
+plt.close()
+
+print("--- Exercise 5 ---")
+
+plt.figure(figsize=(10, 6))
+
+sns.barplot(
+    data=region_revenue,
+    x="region",
+    y="revenue",
+    color="cornflowerblue"
+)
+
+plt.title("Revenue by Region - Seaborn Version")
+plt.xlabel("Region")
+plt.ylabel("Total Revenue ($)")
+plt.tight_layout()
+
+plt.savefig("charts/q1_seaborn_version.png")
+plt.show()
+plt.close()
+
+print("--- Exercise 6 ---")
