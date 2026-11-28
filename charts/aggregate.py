@@ -15,6 +15,8 @@ print(df.columns)
 print()
 
 print("--- Exercise 1 ---")
+# Business question: Which region generates the most revenue?
+
 region_revenue = (
     df.groupby("region")["revenue"]
     .sum()
@@ -50,6 +52,7 @@ plt.show()
 plt.close()
 
 print("--- Exercise 2 ---")
+# Business question: Which month generates the most revenue?
 
 df["month"] = df["order_date"].dt.month
 monthly_revenue = (
@@ -95,6 +98,7 @@ plt.show()
 plt.close()
 
 print("--- Exercise 3 ---")
+# Business question: How are order values distributed?
 
 mean_order = df["revenue"].mean()
 median_order = df["revenue"].median()
@@ -145,6 +149,9 @@ plt.show()
 plt.close()
 
 print("--- Exercise 4 ---")
+# Business question: How does monthly revenue differ by region?
+# Chart choice: A line chart makes it easy to compare trends
+# across regions over the course of the year.
 
 regional_monthly = (
     df.groupby(["month", "region"])["revenue"]
@@ -178,6 +185,9 @@ plt.show()
 plt.close()
 
 print("--- Exercise 5 ---")
+# Recreate Q1 using Seaborn instead of Matplotlib.
+# Difference: Seaborn provides a different visual style and
+# makes it easy to create charts directly from DataFrames.
 
 plt.figure(figsize=(10, 6))
 
@@ -198,3 +208,51 @@ plt.show()
 plt.close()
 
 print("--- Exercise 6 ---")
+# Business question: Which region has the most orders and
+# the highest average order value?
+
+if "order_id" in df.columns:
+    order_counts = df.groupby("region")["order_id"].nunique()
+else:
+    order_counts = df.groupby("region").size()
+
+region_summary = (
+    df.groupby("region")
+    .agg(total_revenue=("revenue", "sum"))
+    .join(order_counts.rename("order_count"))
+    .reset_index()
+)
+region_summary["average_order_value"] = (
+    region_summary["total_revenue"] /
+    region_summary["order_count"]
+)
+
+print("\nQ6: Multiple Aggregations")
+print(region_summary)
+
+# Find region with most orders
+most_orders = region_summary.loc[
+    region_summary["order_count"].idxmax()
+]
+highest_aov = region_summary.loc[
+    region_summary["average_order_value"].idxmax()
+]
+
+print(
+    f"Region with the most orders: {most_orders['region']} "
+    f"({most_orders['order_count']} orders)"
+)
+
+print(
+    f"Region with the highest average order value: "
+    f"{highest_aov['region']} "
+    f"(${highest_aov['average_order_value']:,.2f})"
+)
+
+# Use the two results printed above to identify the region with 
+# the most orders and the region with the highest average order value.
+
+print("--- Exercise 7 ---")
+
+# Each chart has a section comment and a business question
+# above it to explain what the chart is showing.
