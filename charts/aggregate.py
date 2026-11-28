@@ -1,5 +1,22 @@
 # Reflection QUestions:
-#
+# 1. Looking at my four charts, someone can understand the
+# main findings by looking at the titles, labels, and data.
+# The charts show revenue by region, monthly revenue,
+# order size distribution, and monthly revenue by region.
+# The titles and labels help make the information clear.
+
+# 2. The three required chart findings are:
+# Q1: The [TOP REGION] generated $[AMOUNT] in revenue.
+# Q2: Month [PEAK MONTH] generated $[AMOUNT], which was
+# [PERCENTAGE]% above average.
+# Q3: The distribution was [SKEW TYPE]. The mean was
+# $[MEAN] and the median was $[MEDIAN].
+
+# 3. The most difficult part of this lab was learning how
+# to group and organize the sales data and create charts.
+# I also had to understand how to calculate averages and
+# compare regions. This practice will help me with the
+# capstone because it uses the same steps.
 
 import pandas as pd
 import matplotlib.pyplot as plt
